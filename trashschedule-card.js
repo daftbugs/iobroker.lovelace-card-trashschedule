@@ -1,8 +1,8 @@
 // TrashSchedule Card (Single-Bin, optional name, required icon, optional animation, tap-to-complete, i18n DE/EN)
 // https://github.com/daftbugs/ioBroker.lovelace-card-trashschedule
 
-const CARD_VERSION = '0.1';
-const DOCS_URL = 'https://github.com/daftbugs/ioBroker.lovelace-card-trashschedule';
+const CARD_VERSION = '0.2';
+const DOCS_URL = 'https://github.com/daftbugs/iobroker.lovelace-card-trashschedule';
 
 console.info(
     `%c TRASHSCHEDULE-CARD %c v${CARD_VERSION} `,
@@ -255,7 +255,7 @@ class TrashSchedule extends HTMLElement {
                 statusText = text1;
                 stateClass = 'is-tomorrow';
             } else {
-                const unit = daysNum === 1 ? daySingular : dayPlural;
+                const unit = dayPlural;
                 statusText = weekday
                     ? `${weekday} · ${dict.inPrefix} ${daysNum} ${unit}`
                     : `${dict.inPrefix} ${daysNum} ${unit}`;
@@ -285,6 +285,19 @@ class TrashSchedule extends HTMLElement {
             const nextValue = !isCompleted;
             const handler = (ev) => {
                 ev.stopPropagation();
+
+                if (cfg.tap_action) {
+                    this.dispatchEvent(new CustomEvent('hass-action', {
+                        bubbles: true,
+                        composed: true,
+                        detail: {
+                            config: cfg,
+                            action: 'tap',
+                        },
+                    }));
+                    return;
+                }
+
                 this._setCompleted(nextValue);
             };
             iconWrap.addEventListener('click', handler);
