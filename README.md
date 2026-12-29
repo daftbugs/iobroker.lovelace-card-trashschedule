@@ -2,21 +2,26 @@
 
 Benutzerdefinierte Lovelace-Karte für **ioBroker** zur Anzeige einzelner Abfalltypen mit Material Design Icon (MDI), optionaler Dringlichkeitsanimation, Wochentagsanzeige und Quittierung per Tap (`completed`).
 
-Repository: `https://github.com/daftbugs/iobroker.lovelace-card-trashschedule`
-
 ---
 
 ## Voraussetzungen
 
-1. **ioBroker Lovelace Adapter** (`iobroker.lovelace`) ist installiert und einsatzbereit.
-2. **ioBroker TrashSchedule Adapter** (`iobroker.trashschedule`) ist installiert und vollständig konfiguriert (inklusive Abfalltypen).
-3. Optional (für kombinierte Darstellung ohne Innenrahmen): `custom:stack-in-card` und `card_mod`.
+1. **ioBroker Lovelace Adapter** ([ioBroker/ioBroker.lovelace](https://github.com/ioBroker/ioBroker.lovelace)) ist installiert und einsatzbereit.
+2. **ioBroker TrashSchedule Adapter** ([klein0r/ioBroker.trashschedule](https://github.com/klein0r/ioBroker.trashschedule)) ist installiert und vollständig konfiguriert (inklusive Abfalltypen).
+3. Die Karte ist kompakt und damit sehr gut kombinierbar in weiteren Containerkarten:
+
+![Beispielkarte Recycling](assets/screenshot-recycling-collection-today.png) ![Beispielkarte Papier](assets/screenshot-paperwaste-collection-today.png)
+
+
+4. Diese Containerkarten können z.B. `custom:stack-in-card`, `custom:auto-entities` sein. Hier ein Beispiel für einen horizontalen Stack, YAML s.u.
+
+![Beispielkarte Horizontal Stack](assets/screenshot-horizontal-stack.png)
 
 ---
 
 ## Datenpunkte für Lovelace freigeben
 
-Damit die Karte auf die Werte zugreifen und den Quittierungsstatus setzen kann, müssen die benötigten Datenpunkte des TrashSchedule-Adapters explizit **für Lovelace freigegeben** (bzw. als Entity im Lovelace-Adapter gemappt) sein. Fehlt eine Freigabe, bleibt der entsprechende Wert leer (z. B. fehlender Wochentag).
+Damit die Karte auf die Werte zugreifen und den Quittierungsstatus setzen kann, müssen die benötigten Datenpunkte des TrashSchedule-Adapters explizit **für Lovelace freigegeben** (d.h. als Entity im Lovelace-Adapter gemappt) sein. Fehlt eine Freigabe, bleibt der entsprechende Wert leer (z. B. fehlender Wochentag).
 
 Pro Abfalltyp (Beispiel `<Typ>` = `gelbeSaecke`, `papiertonne`, `restmuell`) werden folgende Datenpunkte benötigt:
 
@@ -27,7 +32,7 @@ Pro Abfalltyp (Beispiel `<Typ>` = `gelbeSaecke`, `papiertonne`, `restmuell`) wer
 | Icon-Farbe | `trashschedule.0.type.<Typ>.color` | `sensor.type_<Typ>_color` | Nein (optional) |
 | Erledigt-Status (Quittierung) | `trashschedule.0.type.<Typ>.completed` | `input_boolean.type_<Typ>_completed` | Nein (für Tap-to-Complete) |
 
-*Hinweis: Nach dem Freigeben neuer Datenpunkte den Lovelace-Adapter ggf. neu laden und den Browser-Tab hart aktualisieren (`Strg + Shift + R`).*
+![ioBroker: Freigabe Datenpunkte](assets/screenshot-iobroker-variables.png)
 
 ---
 
