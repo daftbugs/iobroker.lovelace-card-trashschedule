@@ -1,10 +1,33 @@
+// TrashSchedule Card (Single-Bin, optional name, required icon, optional animation, tap-to-complete, i18n DE/EN)
+// https://github.com/daftbugs/ioBroker.lovelace-card-trashschedule
+
+const CARD_VERSION = '0.1';
+const DOCS_URL = 'https://github.com/daftbugs/ioBroker.lovelace-card-trashschedule';
+
+console.info(
+    `%c TRASHSCHEDULE-CARD %c v${CARD_VERSION} `,
+    'color: #fff; font-weight: 700; background: #2c3e50; padding: 2px 6px; border-radius: 3px 0 0 3px;',
+    'color: #2c3e50; font-weight: 700; background: #f1c40f; padding: 2px 6px; border-radius: 0 3px 3px 0;'
+);
+
+window.customCards = window.customCards || [];
+if (!window.customCards.some((card) => card.type === 'trashschedule-card')) {
+    window.customCards.push({
+        type: 'trashschedule-card',
+        name: 'TrashSchedule Card',
+        description: 'Zeigt einen einzelnen Abfalltyp mit MDI-Icon, Animation und Quittierung.',
+        preview: false,
+        documentationURL: DOCS_URL
+    });
+}
+
 const TRASHSCHEDULE_TRANSLATIONS = {
     de: {
         text1: 'Heute rausstellen',
         text2: 'Heute wird abgeholt',
         daySingular: 'Tag',
         dayPlural: 'Tagen',
-        inPrefix: 'in',
+        inPrefix: 'In',
         emptyText: 'Kein Termin',
         errorRequired: 'trashschedule-card: daysleft, date und icon sind erforderlich.'
     },
@@ -20,6 +43,10 @@ const TRASHSCHEDULE_TRANSLATIONS = {
 };
 
 class TrashSchedule extends HTMLElement {
+    static get version() {
+        return CARD_VERSION;
+    }
+
     constructor() {
         super();
         this.attachShadow({ mode: 'open' });
